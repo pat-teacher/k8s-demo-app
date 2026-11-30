@@ -60,7 +60,7 @@ helm history demo-app -n demo
 helm rollback demo-app 1 -n demo
 ```
 
-Bei MicroK8s `microk8s helm` statt `helm` verwenden. Die Public IP auch in `values.yaml` und `values-ingress.yaml` (`ingress.host`) eintragen.
+Bei MicroK8s zuerst die Snap-Aliase einrichten (`sudo snap alias microk8s.kubectl kubectl`, `sudo snap alias microk8s.helm3 helm`) oder `microk8s helm3` statt `helm` verwenden. Die Public IP auch in `values.yaml` und `values-ingress.yaml` (`ingress.host`) eintragen.
 
 ### Argo CD (Tag 20)
 
