@@ -5,6 +5,15 @@ Demo-Anwendung (Node.js-Webapp + MongoDB) für den Einstieg in Kubernetes, Helm 
 ## Aufbau
 
 ```
+argocd/
+├── application-demo-app.yaml  # Tag 20: Chart via Argo CD (Auto-Sync, Prune, Self-Heal)
+└── application-manifests.yaml # Alternative ohne Helm: manifests/nodeport, manueller Sync
+charts/
+└── demo-app/                  # Tag 19, Block 4: Helm-Chart für beide Varianten
+    ├── Chart.yaml
+    ├── values.yaml            # Standard: NodePort
+    ├── values-ingress.yaml    # Überschreibungen für Ingress
+    └── templates/
 manifests/
 ├── nodeport/                  # Variante 1: Zugriff über <NODE_IP>:30100
 │   ├── 00-namespace.yaml
@@ -35,6 +44,41 @@ kubectl get svc,ingress -n demo
 ```
 
 > **Vor Variante 2:** In `manifests/ingress/40-webapp-ingress.yaml` die Beispiel-IP `203.0.113.10` durch die Public IP des Master Nodes ersetzen. Die `ingressClassName` mit `kubectl get ingressclass` prüfen (MicroK8s: `public`).
+
+### Helm (Tag 19, Block 4)
+
+Vorher die manuell erstellten Ressourcen entfernen: `kubectl delete namespace demo`.
+
+```bash
+helm lint charts/demo-app
+helm template demo-app charts/demo-app -n demo
+helm install demo-app charts/demo-app -n demo --create-namespace          # Revision 1: NodePort
+helm upgrade demo-app charts/demo-app -n demo --set webapp.replicas=3     # Revision 2
+helm upgrade demo-app charts/demo-app -n demo -f charts/demo-app/values-ingress.yaml   # Revision 3: Ingress
+helm history demo-app -n demo
+helm rollback demo-app 1 -n demo
+```
+
+Bei MicroK8s `microk8s helm` statt `helm` verwenden. Die Public IP auch in `values.yaml` und `values-ingress.yaml` (`ingress.host`) eintragen.
+
+### Argo CD (Tag 20)
+
+Vorher das Helm-Release entfernen: `helm uninstall demo-app -n demo`.
+
+```bash
+kubectl apply -f argocd/application-demo-app.yaml
+kubectl get applications -n argocd
+```
+
+`application-demo-app.yaml` ist der Endstand mit Auto-Sync, Prune und Self-Heal. Für die Demos der einzelnen Blöcke die `syncPolicy` schrittweise ausbauen:
+
+| Block | `syncPolicy` |
+|---|---|
+| 2 | nur `syncOptions: [CreateNamespace=true]`, Sync per Klick im UI |
+| 3 | zusätzlich `automated: { prune: true }` |
+| 4 | zusätzlich `selfHeal: true` |
+
+Nie beide Applications gleichzeitig auf den Namespace `demo` anwenden.
 
 ## Hinweis
 

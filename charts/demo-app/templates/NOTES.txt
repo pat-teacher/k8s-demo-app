@@ -1,0 +1,11 @@
+Release {{ .Release.Name }} (Revision {{ .Release.Revision }}) im Namespace {{ .Release.Namespace }} installiert.
+{{- if .Values.ingress.enabled }}
+
+App aufrufen: http://{{ .Values.ingress.host }}
+{{- else if eq .Values.webapp.service.type "NodePort" }}
+
+App aufrufen: http://<NODE_PUBLIC_IP>:{{ .Values.webapp.service.nodePort }}
+{{- end }}
+
+Status prüfen:
+  kubectl get pods,svc,ingress -n {{ .Release.Namespace }}

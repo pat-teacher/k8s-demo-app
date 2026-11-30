@@ -1,0 +1,25 @@
+# Standardwerte: Variante 1 mit NodePort
+mongo:
+  image: mongo:6
+  replicas: 1
+  port: 27017
+  serviceName: mongo-service
+  # Nur für den Unterricht. In echten Projekten Secrets nicht im Git ablegen.
+  rootUser: mongouser
+  rootPassword: mongopassword
+
+webapp:
+  image:
+    repository: nanajanashia/k8s-demo-app
+    tag: v1.0
+  replicas: 2
+  containerPort: 3000
+  service:
+    type: NodePort      # NodePort oder ClusterIP
+    port: 3000
+    nodePort: 30100     # wird nur bei type: NodePort verwendet
+
+ingress:
+  enabled: false
+  className: public     # MicroK8s; prüfen mit: kubectl get ingressclass
+  host: demo.203.0.113.10.nip.io

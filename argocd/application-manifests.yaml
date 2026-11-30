@@ -1,0 +1,19 @@
+# Einstieg ohne Helm: Argo CD wendet alle YAML-Dateien eines Verzeichnisses an.
+# Kein automated-Block: Der Sync wird bewusst manuell im UI ausgelöst.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app-manifests
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pat-teacher/k8s-demo-app.git
+    targetRevision: main
+    path: manifests/nodeport
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

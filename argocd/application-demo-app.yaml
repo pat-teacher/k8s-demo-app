@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app
+  namespace: argocd                 # Applications liegen im Namespace von Argo CD
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pat-teacher/k8s-demo-app.git
+    targetRevision: main            # Branch, Tag oder Commit
+    path: charts/demo-app           # Pfad zum Helm-Chart im Repository
+    helm:
+      releaseName: demo-app
+      valueFiles:
+        - values.yaml
+        - values-ingress.yaml       # Ingress-Variante (für NodePort diese Zeile entfernen)
+  destination:
+    server: https://kubernetes.default.svc   # derselbe Cluster, in dem Argo CD läuft
+    namespace: demo
+  syncPolicy:
+    automated:
+      prune: true                   # Ressourcen löschen, die aus Git entfernt wurden
+      selfHeal: true                # manuelle Änderungen im Cluster zurücksetzen
+    syncOptions:
+      - CreateNamespace=true

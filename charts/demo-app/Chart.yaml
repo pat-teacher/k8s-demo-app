@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-app
+description: Demo-App (Webapp + MongoDB) für den Einstieg in Kubernetes und Helm
+type: application
+version: 0.1.0        # Version des Charts, bei jeder Chart-Änderung erhöhen
+appVersion: "1.0"     # Version der Anwendung (Image-Tag)

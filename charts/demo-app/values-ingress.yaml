@@ -1,0 +1,10 @@
+# Variante 2: Zugriff über Ingress statt NodePort.
+# Überschreibt nur die Werte, die sich gegenüber values.yaml ändern.
+# Verwendung: helm upgrade --install demo-app . -n demo -f values-ingress.yaml
+webapp:
+  service:
+    type: ClusterIP
+
+ingress:
+  enabled: true
+  host: demo.203.0.113.10.nip.io   # 203.0.113.10 durch die Public IP des Master Nodes ersetzen
