@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-config
+  namespace: demo
+data:
+  mongo-url: mongo-service   # DNS-Name des Mongo-Service im Cluster
