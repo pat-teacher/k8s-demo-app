@@ -32,6 +32,7 @@ Die Dateien sind nummeriert, weil `kubectl apply -f <ordner>` sie alphabetisch v
 
 ```bash
 # Variante 1: NodePort
+kubectl apply -f manifests/nodeport/00-namespace.yaml      # zuerst: ein Dry-Run speichert den Namespace nicht
 kubectl apply -f manifests/nodeport/ --dry-run=server
 kubectl apply -f manifests/nodeport/
 kubectl get all -n demo
