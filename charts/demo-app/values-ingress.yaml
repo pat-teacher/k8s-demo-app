@@ -7,4 +7,4 @@ webapp:
 
 ingress:
   enabled: true
-  host: demo.203.0.113.10.nip.io   # 203.0.113.10 durch die Public IP des Master Nodes ersetzen
+  host: demo.54.90.95.35.nip.io   # 54.90.95.35 durch die Public IP des Master Nodes ersetzen
