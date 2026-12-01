@@ -6,9 +6,9 @@ metadata:
 spec:
   ingressClassName: public   # MicroK8s; prüfen mit: kubectl get ingressclass
   rules:
-    # 203.0.113.10 durch die Public IP eures Master Nodes ersetzen.
+    # 54.90.95.35 durch die Public IP eures Master Nodes ersetzen.
     # nip.io löst demo.<IP>.nip.io automatisch auf <IP> auf.
-    - host: demo.203.0.113.10.nip.io
+    - host: demo.54.90.95.35.nip.io
       http:
         paths:
           - path: /
