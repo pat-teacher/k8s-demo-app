@@ -12,7 +12,7 @@ webapp:
   image:
     repository: nanajanashia/k8s-demo-app
     tag: v1.0
-  replicas: 2
+  replicas: 4
   containerPort: 3000
   service:
     type: NodePort      # NodePort oder ClusterIP
