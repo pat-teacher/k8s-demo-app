@@ -8,7 +8,7 @@ spec:
   rules:
     # 54.90.95.35 durch die Public IP eures Master Nodes ersetzen.
     # nip.io löst demo.<IP>.nip.io automatisch auf <IP> auf.
-    - host: demo.54.90.95.35.nip.io
+    - host: demo.100.59.207.196.nip.io
       http:
         paths:
           - path: /
