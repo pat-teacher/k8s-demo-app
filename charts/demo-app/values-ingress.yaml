@@ -3,8 +3,8 @@
 # Verwendung: helm upgrade --install demo-app . -n demo -f values-ingress.yaml
 webapp:
   service:
-    type: NodePort
+    type: ClusterIP
 
 ingress:
-  enabled: false
+  enabled: true
   host: demo.3.220.160.23.nip.io   # 54.90.95.35 durch die Public IP des Master Nodes ersetzen
