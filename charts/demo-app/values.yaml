@@ -22,4 +22,4 @@ webapp:
 ingress:
   enabled: false
   className: public     # MicroK8s; prüfen mit: kubectl get ingressclass
-  host: demo.203.0.113.10.nip.io
+  host: demo.3.220.160.23.nip.io
